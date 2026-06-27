@@ -1,0 +1,65 @@
+web: gunicorn app:app
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environment
+venv/
+env/
+ENV/
+.venv/
+
+# Environment Variables
+.env
+
+# Flask
+instance/
+.webassets-cache/
+
+# IDE
+.vscode/
+.idea/
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Uploaded Files
+uploads/
+temp/
+tmp/
+
+# Python Build
+build/
+dist/
+*.egg-info/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# TensorFlow / Model Cache
+.cache/
+.keras/
+
+# Media
+*.mp4
+*.avi
+*.mov
+*.wav
+*.mp3
+
+# Generated Reports
+reports/
+
+# Render / Gunicorn
+gunicorn.log

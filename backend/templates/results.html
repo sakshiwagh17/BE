@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personality Analysis Results</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #0f172a;
+    color: #e2e8f0;
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+}
+
+/* HEADER */
+.header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.header h1 {
+    font-size: 2.2em;
+}
+
+.header p {
+    color: #94a3b8;
+}
+
+/* CARD */
+.card {
+    background: #1e293b;
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+/* SMALL CHART */
+.chart-wrapper {
+    height: 180px; /* 👈 smaller height */
+}
+
+/* STATS */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+}
+
+.stat-card {
+    background: #020617;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.stat-value {
+    font-size: 1.5em;
+    color: #6366f1;
+}
+
+/* TRAITS */
+.trait-item {
+    margin-bottom: 12px;
+    padding: 12px;
+    background: #0f172a;
+    border-radius: 8px;
+}
+
+.trait-header {
+    display: flex;
+    justify-content: space-between;
+}
+
+.progress-bar {
+    height: 6px;
+    background: #334155;
+    border-radius: 10px;
+    margin: 6px 0;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #6366f1;
+}
+
+/* BUTTONS */
+.button-group {
+    text-align: center;
+    margin-top: 20px;
+}
+
+button {
+    padding: 10px 25px;
+    margin: 5px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: #6366f1;
+    color: white;
+}
+
+.btn-secondary {
+    background: transparent;
+    border: 1px solid #94a3b8;
+    color: #e2e8f0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>🧠 Personality Results</h1>
+        <p>Big Five Personality Traits</p>
+    </div>
+
+    <!-- STATS -->
+    <div class="card">
+        <h3>Model Performance</h3>
+        <div class="stats-grid">
+            <div class="stat-card"><div>Accuracy</div><div class="stat-value">87%</div></div>
+            <div class="stat-card"><div>Confidence</div><div class="stat-value">92%</div></div>
+            <div class="stat-card"><div>R²</div><div class="stat-value">0.84</div></div>
+            <div class="stat-card"><div>Samples</div><div class="stat-value">150</div></div>
+        </div>
+    </div>
+
+    <!-- BAR CHART ONLY -->
+    <div class="card">
+        <h3>Trait Distribution</h3>
+        <div class="chart-wrapper">
+            <canvas id="barChart"></canvas>
+        </div>
+    </div>
+
+    <!-- TRAITS -->
+    <div class="card">
+        <h3>Details</h3>
+        <div id="traitsDiv"></div>
+    </div>
+
+    <!-- BUTTONS -->
+    <div class="button-group">
+        <button class="btn-primary" onclick="downloadResults()">Download</button>
+        <button class="btn-secondary" onclick="goBack()">Back</button>
+    </div>
+
+</div>
+
+<script>
+const sampleTraits = {
+    openness: { score: 4.2, label: "Openness" },
+    conscientiousness: { score: 3.8, label: "Conscientiousness" },
+    extraversion: { score: 3.5, label: "Extraversion" },
+    agreeableness: { score: 4.1, label: "Agreeableness" },
+    neuroticism: { score: 2.9, label: "Neuroticism" }
+};
+
+function initCharts() {
+    const ctx = document.getElementById('barChart').getContext('2d');
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: Object.values(sampleTraits).map(t => t.label),
+            datasets: [{
+                data: Object.values(sampleTraits).map(t => t.score),
+                backgroundColor: '#6366f1',
+                borderRadius: 6,
+                barThickness: 16   // 👈 slimmer bars
+            }]
+        },
+        options: {
+            plugins: { legend: { display: false } },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 10   // 👈 makes bars visually smaller
+                }
+            }
+        }
+    });
+}
+
+function displayTraits() {
+    const div = document.getElementById('traitsDiv');
+
+    Object.values(sampleTraits).forEach(t => {
+        const percent = (t.score / 5) * 100;
+
+        div.innerHTML += `
+        <div class="trait-item">
+            <div class="trait-header">
+                <span>${t.label}</span>
+                <span>${t.score}/5</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width:${percent}%"></div>
+            </div>
+        </div>`;
+    });
+}
+
+function downloadResults() {
+    alert("Download...");
+}
+
+function goBack() {
+    window.location.href = "/";
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    initCharts();
+    displayTraits();
+});
+</script>
+
+</body>
+</html>
